@@ -1,0 +1,42 @@
+@Chapter_Api_HostAddress = https://localhost:7159
+
+### Listar livros
+GET {{Chapter_Api_HostAddress}}/api/livros
+Accept: application/json
+
+### Buscar livro por id
+GET {{Chapter_Api_HostAddress}}/api/livros/1
+Accept: application/json
+
+### Cadastrar livro
+POST {{Chapter_Api_HostAddress}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "O pequeno príncipe",
+  "quantidadePaginas": 96,
+  "disponivel": true
+}
+
+### Atualizar livro
+PUT {{Chapter_Api_HostAddress}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "O pequeno príncipe (edição revisada)",
+  "quantidadePaginas": 104,
+  "disponivel": true
+}
+
+### Login - use um usuário com senha em hash PBKDF2
+POST {{Chapter_Api_HostAddress}}/api/autenticacao/login
+Content-Type: application/json
+
+{
+  "email": "seu-email@exemplo.com",
+  "senha": "SuaSenhaSegura123!"
+}
+
+### Excluir livro - substitua o token e use um id existente
+DELETE {{Chapter_Api_HostAddress}}/api/livros/1
+Authorization: Bearer COLE_O_TOKEN
